@@ -15,8 +15,11 @@ export type Network = {
   docsTextUrl: string;
   faucetUrl: string;
   faucetClaimMrsn: number;
+  faucetLimits: string;
   slotSeconds: number;
   fundingPayments: string;
+  /** Shown on top of the facts page. */
+  notice?: string;
   /** Used only while the trade API cannot be asked. */
   listedMarkets: number[];
   contracts: Record<string, string>;

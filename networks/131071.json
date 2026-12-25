@@ -11,6 +11,7 @@
   "docsTextUrl": "https://docs.mersennet.com/llms-full.txt",
   "faucetUrl": "https://faucet.mersennet.com",
   "faucetClaimMrsn": 1001,
+  "faucetLimits": "One claim an hour and three a day for each address.",
   "slotSeconds": 2,
   "fundingPayments": "none",
   "listedMarkets": [1, 2, 3, 4, 5],
