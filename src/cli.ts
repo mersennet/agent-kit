@@ -1,16 +1,22 @@
 #!/usr/bin/env node
+import { randomBytes } from 'node:crypto';
+import { writeFileSync } from 'node:fs';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { checksum } from './abi.ts';
 import { ToolError } from './errors.ts';
 import { createHttpServer, httpOptions } from './http.ts';
 import { loadNetwork, version } from './network.ts';
 import { buildServer, createContext } from './server.ts';
 import { Signer, keyIsSet } from './signer.ts';
+import { addressOf } from './tx.ts';
 
 const HELP = `mersennet-mcp ${version()}: MCP server for the Mersennet testnet
 
   mersennet-mcp                      over stdio, for a client on this computer
   mersennet-mcp --http [port]        read-only tools over streamable HTTP (default port 8787)
       --host <address>               address to listen on (default 127.0.0.1)
+  mersennet-mcp --new-key <file>     make a fresh trading key: writes it to a new file only you
+                                     can read, and prints its address (never the key)
   mersennet-mcp --version | --help
 
 Settings are environment variables; the README lists them.
@@ -21,10 +27,24 @@ function fail(message: string): never {
   process.exit(2);
 }
 
+function newKey(file: string | undefined): void {
+  if (!file) fail('--new-key needs the name of a file to write');
+  // addressOf throws for the few values that are not a key; the chance is far below one in 2^100.
+  const key = randomBytes(32);
+  const address = checksum(addressOf(key));
+  try {
+    writeFileSync(file, `${key.toString('hex')}\n`, { mode: 0o600, flag: 'wx' });
+  } catch (e) {
+    fail((e as NodeJS.ErrnoException).code === 'EEXIST' ? `${file} exists already: choose another name` : `cannot write ${file}`);
+  }
+  process.stdout.write(`${address}\n`);
+}
+
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
   if (args.includes('--help') || args.includes('-h')) return void process.stdout.write(HELP);
   if (args.includes('--version')) return void process.stdout.write(`${version()}\n`);
+  if (args[0] === '--new-key') return newKey(args[1]);
   let port: number | null = null;
   let host = '127.0.0.1';
   for (let i = 0; i < args.length; i++) {
