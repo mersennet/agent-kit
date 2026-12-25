@@ -1,0 +1,42 @@
+{
+  "name": "mersennet-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for the Mersennet testnet: read the on-chain order book, accounts, transactions and docs, prepare orders, and (only if you set a key and limits) sign them",
+  "license": "MIT",
+  "author": "Mersennet Foundation <dev@mersennet.com>",
+  "type": "module",
+  "bin": {
+    "mersennet-mcp": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "networks",
+    "AGENTS.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/cli.js",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/unit/*.test.ts",
+    "test:live": "npm run build && node --test --test-concurrency=1 test/live/*.test.ts",
+    "test:devnet": "node --test test/devnet/*.test.ts",
+    "agents-md": "node scripts/build-agents-md.ts",
+    "agents-md:run": "node scripts/run-agents-md.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@noble/curves": "^2.5.2",
+    "@noble/hashes": "^2.5.1",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@mersennet/sdk": "^0.1.3",
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.0"
+  }
+}

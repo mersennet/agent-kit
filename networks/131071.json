@@ -1,0 +1,25 @@
+{
+  "chainId": 131071,
+  "name": "Mersennet Testnet",
+  "testnet": true,
+  "rpcUrl": "https://rpc.mersennet.com",
+  "wsUrl": "wss://rpc.mersennet.com",
+  "apiUrl": "https://trade.mersennet.com/api/v1",
+  "tradeUrl": "https://trade.mersennet.com",
+  "explorerUrl": "https://explorer.mersennet.com",
+  "docsUrl": "https://docs.mersennet.com",
+  "docsTextUrl": "https://docs.mersennet.com/llms-full.txt",
+  "faucetUrl": "https://faucet.mersennet.com",
+  "faucetClaimMrsn": 1001,
+  "slotSeconds": 2,
+  "fundingPayments": "none",
+  "listedMarkets": [1, 2, 3, 4, 5],
+  "contracts": {
+    "Multicall3": "0xdc27E8F5F77721f5930B8C90FADe391E28331Da6",
+    "WMRSN": "0x5bBF04528469591280D36D46209c7CCD5a68a798",
+    "MockUSDC": "0xA44B23d1D0C0133dA71DeCe399d5d5aDE6DD22d1",
+    "MockUSDT": "0x3923578a19d0e9B35cef08B7Eba0cb6D4B9c28F6",
+    "MockDAI": "0x27942c2cEE3e0e02377d01BFE6E74cefC9a9FD45",
+    "MakerVault": "0xe77F94c4Bf7D6d2E2371aFdE440a0b9b8a567725"
+  }
+}
