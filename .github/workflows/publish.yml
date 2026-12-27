@@ -38,4 +38,4 @@ jobs:
         run: npm publish --access public --provenance
         env: { NODE_AUTH_TOKEN: "${{ secrets.NPM_TOKEN }}" }
       - if: env.TRUSTED != 'true' && env.HAS_TOKEN != 'true'
-        run: echo "Neither NPM_TRUSTED=1 nor NPM_TOKEN is set: skipping publish (package built and tested)."
+        run: echo "Neither NPM_TRUSTED=1 nor NPM_TOKEN is set, so the package is built and tested but not published."
